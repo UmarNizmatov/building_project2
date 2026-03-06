@@ -1,5 +1,5 @@
 import userModele from "../models/user.modele.js";
-import MyError from "../utils/Myerror.JS";
+import MyError from "../utils/Myerror.js";
 
 const AdminCheck = async (req, res, next) => {
   try {

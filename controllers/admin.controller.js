@@ -1,5 +1,5 @@
-import userModele from "../models/user.modele";
-import respsonse from "../utils/response";
+import userModele from "../models/user.modele.js";
+import respsonse from "../utils/response.js";
 
 const getData = async (req, res, next) => {
   try {

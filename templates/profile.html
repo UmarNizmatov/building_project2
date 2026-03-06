@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile</title>
+</head>
+<body>
+
+<h2>Update Profile</h2>
+
+<form id="profileForm" enctype="multipart/form-data">
+
+<input name="username" placeholder="Username"/>
+<br><br>
+
+<input name="email" placeholder="Email"/>
+<br><br>
+
+<input type="file" name="avatar"/>
+<br><br>
+
+<button type="submit">Update</button>
+
+</form>
+
+<script>
+
+const token = localStorage.getItem("token");
+
+const form = document.getElementById("profileForm");
+
+form.addEventListener("submit", async (e)=>{
+
+e.preventDefault();
+
+const formData = new FormData(form);
+
+const res = await fetch("/api/users/me",{
+method:"PUT",
+headers:{
+Authorization:"Bearer "+token
+},
+body: formData
+});
+
+const data = await res.json();
+
+alert(data.message);
+
+});
+
+</script>
+
+</body>
+</html>

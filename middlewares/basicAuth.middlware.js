@@ -5,9 +5,7 @@ const basicAuthCheck = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
 
-    if (!authHeader) {
-      throw new MyError("Missing authorization header", 401);
-    }
+    if (!authHeader) throw new MyError("Missing authorization header", 401);
 
     const [type, base64] = authHeader.split(" ");
 
@@ -22,12 +20,11 @@ const basicAuthCheck = async (req, res, next) => {
       .findOne({ username, password, role: "admin" })
       .lean();
 
-    if (!user) {
+    if (!user)
       throw new MyError(
         "Invalid username or password or you are not admin",
         401,
       );
-    }
 
     req.user = user;
 

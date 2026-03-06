@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
-import respsonse from "../utils/response";
+import respsonse from "../utils/response.js";
+import MyError from "../utils/Myerror.js";
 const authMiddleware = (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
@@ -7,7 +8,7 @@ const authMiddleware = (req, res, next) => {
       ? authHeader.split(" ")[1]
       : authHeader;
 
-    if (!token) respsonse(res, 401, "Unauthorized");
+    if (!token) throw new MyError(401, "Not Authenticated");
     const decoded = jwt.verify(token, "secretKey");
     req.user = decoded;
   } catch (error) {

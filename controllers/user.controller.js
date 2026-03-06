@@ -1,4 +1,5 @@
 import userModele from "../models/user.modele.js";
+import MyError from "../utils/Myerror.js";
 import respsonse from "../utils/response.js";
 
 const getUsers = async (req, res, next) => {
@@ -21,9 +22,8 @@ const loginUser = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
 
-    if (!authHeader) {
-      return respsonse(res, 401, "Authorization header missing", false);
-    }
+    if (!authHeader)
+      throw new MyError(res, 401, "No auth header", false);
 
     const [type, base64] = authHeader.split(" ");
 

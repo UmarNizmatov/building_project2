@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+</head>
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<div id="stats"></div>
+
+<h2>Latest Users</h2>
+<ul id="users"></ul>
+
+<script>
+
+const token = localStorage.getItem("token");
+
+async function loadDashboard(){
+
+const res = await fetch("/api/dashboard",{
+headers:{
+Authorization: "Bearer " + token
+}
+});
+
+const data = await res.json();
+
+const stats = data.data.statistics;
+
+document.getElementById("stats").innerHTML = `
+<p>Total Users: ${stats.totalUsers}</p>
+<p>Admins: ${stats.admins}</p>
+<p>Managers: ${stats.managers}</p>
+<p>Workers: ${stats.workers}</p>
+`;
+
+const users = data.data.latestUsers;
+
+const list = document.getElementById("users");
+
+users.forEach(user=>{
+const li = document.createElement("li");
+
+li.innerText = user.username + " - " + user.email;
+
+list.appendChild(li);
+
+});
+
+}
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>

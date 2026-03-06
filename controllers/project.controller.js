@@ -1,4 +1,5 @@
 import projectModel from "../models/project.model.js";
+import MyError from "../utils/Myerror.js";
 import respsonse from "../utils/response.js";
 
 const getAllProjects = async (req, res, next) => {
@@ -49,9 +50,7 @@ const updateProject = async (req, res, next) => {
     const id = req.params.id;
     const body = req.body;
     const project = await projectModel.findByIdAndUpdate(id, body);
-    if (!project) {
-      return respsonse(res, 404, "Project not found", null);
-    }
+    if (!project) throw new MyError("Project not found", 404);
     return respsonse(res, 200, "Project updated", project);
   } catch (error) {
     next(error);
@@ -61,9 +60,7 @@ const deleteProject = async (req, res, next) => {
   try {
     const id = req.params.id;
     const project = await projectModel.findByIdAndDelete(id);
-    if (!project) {
-      return respsonse(res, 404, "Project not found", null);
-    }
+    if (!project) throw new MyError("Project not found", 404);
     return respsonse(res, 200, "Project deleted", project);
   } catch (error) {
     next(error);
